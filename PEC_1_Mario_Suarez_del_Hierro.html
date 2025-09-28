@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PEC 1</title>
+</head>
+
+<body>
+
+    <div id="header">
+        <h1 id="titulo">Lista de tareas</h1>
+        <input type="text" placeholder="Introduce una nueva tarea" id="nueva_tarea">
+        <button id="añadir_tarea">Añadir tarea</button>
+    </div>
+
+    <ul id="lista_tareas">
+        <!-- Aquí se añadirán las tareas -->
+    </ul>
+    
+</body>
+
+<script>
+
+const inputTarea = document.getElementById('nueva_tarea')
+const botonAñadir = document.getElementById('añadir_tarea')
+const listaTareas = document.getElementById('lista_tareas')
+
+// Añadir tarea al hacer clic en el botón
+botonAñadir.addEventListener('click', () => {
+    const nuevaTarea = inputTarea.value.trim()
+    if (nuevaTarea !== '') {
+
+        const elementoLista = document.createElement('li')
+
+        const textoTarea = document.createElement('span')
+        textoTarea.textContent = nuevaTarea
+
+        const botonEliminar = document.createElement('button')
+        botonEliminar.textContent = 'Eliminar'
+
+        const botonCompletado = document.createElement('button')
+        botonCompletado.textContent = 'Completado'
+
+        elementoLista.appendChild(textoTarea)
+        elementoLista.appendChild(botonEliminar)
+        elementoLista.appendChild(botonCompletado)
+
+        listaTareas.appendChild(elementoLista)
+        inputTarea.value = ''
+
+    } else {
+        alert('Por favor, introduce una tarea válida.')
+    }
+})
+
+// Añadir funcionalidad para eliminar tarea
+listaTareas.addEventListener('click', (event) => {
+    if (event.target.tagName === 'BUTTON' && event.target.textContent === 'Eliminar') {
+        const tareaAEliminar = event.target.parentElement
+        listaTareas.removeChild(tareaAEliminar)
+    }
+})
+
+// Añadir funcionalidad para marcar como completada
+listaTareas.addEventListener('click', (event) => {
+    if (event.target.tagName === 'BUTTON' && event.target.textContent === 'Completado') {
+        const tareaACompletada = event.target.parentElement
+        tareaACompletada.classList.add('completada')
+    }
+})
+    
+</script>
+
+<style>
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f6fb;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    overflow-x: hidden; 
+}
+
+#header {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#titulo {
+    margin-right: auto;
+    color: #2d3a4b;
+    font-size: 2rem;
+    letter-spacing: 1px;
+}
+
+#nueva_tarea {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #bfc8d7;
+    border-radius: 5px;
+    flex: 1;              
+    width: auto;
+    box-sizing: border-box;
+}
+
+#añadir_tarea {
+    padding: 10px 18px;
+    font-size: 1rem;
+    background: #4f8cff;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;      
+}
+
+#añadir_tarea:hover {
+    background: #356ad2;
+}
+
+#lista_tareas {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+}
+
+#lista_tareas li {
+    background: #fff;
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border-radius: 6px;
+    box-shadow: 0 2px 6px rgba(44, 62, 80, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#lista_tareas li span {
+    flex: 1;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}
+
+#lista_tareas button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+    flex-shrink: 0;
+}
+
+#lista_tareas button:nth-of-type(1) {
+    background: #ff5c5c;
+    color: #fff;
+}
+
+#lista_tareas button:nth-of-type(1):hover {
+    background: #d43c3c;
+}
+
+#lista_tareas button:nth-of-type(2) {
+    background: #4fd67f;
+    color: #fff;
+}
+
+#lista_tareas button:nth-of-type(2):hover {
+    background: #2ea75c;
+}
+
+#lista_tareas li.completada {
+    background: lightgreen;
+}
+
+</style>
+
+</html>
